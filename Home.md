@@ -2,16 +2,23 @@
 ![Api](http://habrastorage.org/files/1e9/c47/c4f/1e9c47c4f6524ec8a366797d55ab9597.png)
 Use  SimpleMemberShipProvider with Entity Framework.
 
-`
+
+        /// <summary>
+        /// Init Method
+        /// </summary>
+        /// <returns>Task</returns>
         static async Task RunAsync()
         {
+            var restRepository = new RestRepository();
+            var restMemoryRepository = new RestMemoryRepository();
+            Console.Title = "RestClient";
+
             #region <<< HTTP POST Get Token >>>
-            var token = 
+            var token =
                 await
-                    restRepository
-.GetRestConnection(
-                        (c, x) => new HttpClient()
-.QueryPostGetToken("sysadmin@mail.ru", "Pa$$w0rd654"));
+                    restRepository.GetRestConnection(
+                            (c, x) => new HttpClient()
+                            .QueryPostGetToken("sysadmin@mail.ru", "Pa$$w0rd654"));
             Console.WriteLine(token);
 
             #endregion
@@ -19,9 +26,8 @@ Use  SimpleMemberShipProvider with Entity Framework.
 
             #region <<< HTTP GET Security >>>
             var responce = await restRepository
-.GetRestConnection((c, x) =>
-                        new HttpClient()
-.QueryGet<string>(string.Format("api/values"), "sysadmin@mail.ru", "Pa$$w0rd654"));
+                        .GetRestConnection((c, x) =>new HttpClient()
+                        .QueryGet<string>(string.Format("api/values"), "sysadmin@mail.ru", "Pa$$w0rd654"));
 
             Console.WriteLine(responce.Select(c => c).FirstOrDefault());
             #endregion
@@ -29,8 +35,8 @@ Use  SimpleMemberShipProvider with Entity Framework.
             #region <<< HTTP GET >>>
             const int parId = 1;
             var response = await restMemoryRepository
-.GetRestConnection((c, x) => new HttpClient()
-.QueryGet<Employee>(string.Format("api/employee/getemployebyid/{0}", @parId)));
+                    .GetRestConnection((c, x) => new HttpClient()
+                    .QueryGet<Employee>(string.Format("api/employee/getemployebyid/{0}", @parId)));
             Console.WriteLine(response.Select(c => c.FirstName).FirstOrDefault());
 
             #endregion
@@ -39,8 +45,8 @@ Use  SimpleMemberShipProvider with Entity Framework.
             #region <<< HTTP POST/GET >>>
             var removeEmployeeAndGet = new Employee { Id = 1 };
             response = await restMemoryRepository
-.GetRestConnection((c, x) => new HttpClient()
-.QueryGet<Employee>(string.Format("api/employee/GetRemoveEmployeeById/{0}", removeEmployeeAndGet.Id)));
+                    .GetRestConnection((c, x) => new HttpClient()
+                    .QueryGet<Employee>(string.Format("api/employee/GetRemoveEmployeeById/{0}", removeEmployeeAndGet.Id)));
 
             foreach (var emp in response)
             {
@@ -52,16 +58,13 @@ Use  SimpleMemberShipProvider with Entity Framework.
             #region <<< HTTP POST >>>
             var removeEmployee = new Employee { Id = 1 };
             var responsePost = await restMemoryRepository
-.GetRestConnection((c, x) => new HttpClient()
-.QueryPost(string.Format("api/employee/RemoveEmployeeById/{0}", removeEmployee.Id), removeEmployee));
+                    .GetRestConnection((c, x) => new HttpClient()
+                    .QueryPost(string.Format("api/employee/RemoveEmployeeById/{0}", removeEmployee.Id), removeEmployee));
 
             if (responsePost.IsSuccessStatusCode)
             {
-                Console.WriteLine((int)responsePost
-.EnsureSuccessStatusCode()
-.StatusCode);
+                Console.WriteLine((int)responsePost.EnsureSuccessStatusCode().StatusCode);
             }
             #endregion
             Console.ReadLine();
         }
-`
