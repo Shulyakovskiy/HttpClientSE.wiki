@@ -68,3 +68,6 @@ Use  SimpleMemberShipProvider with Entity Framework.
             #endregion
             Console.ReadLine();
         }
+
+
+![Result](http://habrastorage.org/files/059/890/24e/05989024e5e8486f9c37b6f274527532.png)
