@@ -1,7 +1,7 @@
 # Extension HttpClientSE
 ![Api](http://habrastorage.org/files/1e9/c47/c4f/1e9c47c4f6524ec8a366797d55ab9597.png)
 Use  SimpleMemberShipProvider with Entity Framework.
-Recomьended usу:
+Recomьended use:
 
 
         /// <summary>
